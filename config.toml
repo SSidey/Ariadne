@@ -1,0 +1,15 @@
+[server]
+port = 3000
+default_model = "qwen-14b"
+
+[[models]]
+alias = "qwen-3b"
+url = "http://localhost:8081"
+
+[[models]]
+alias = "qwen-14b"
+url = "http://localhost:8082"
+
+[[models]]
+alias = "qwen-32b"
+url = "http://localhost:8083"
