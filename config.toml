@@ -13,3 +13,24 @@ url = "http://localhost:8082"
 [[models]]
 alias = "qwen-32b"
 url = "http://localhost:8083"
+
+[routing]
+enabled = true
+
+# Route tool/function-call requests to the 14B coder model.
+[[routing.rules]]
+pattern = "\\b(function_call|tool_call|tool_use|use_tool|<tool_call)\\b"
+model = "qwen-14b"
+priority = 1
+
+# Route explicit reasoning/analysis requests to the 32B model.
+[[routing.rules]]
+pattern = "\\b(reason through|think step.by.step|explain why|analyze|diagnose|architect)\\b"
+model = "qwen-32b"
+priority = 2
+
+# Route autocomplete/fill-in requests to the lightweight 3B model.
+[[routing.rules]]
+pattern = "\\b(complete|autocomplete|fill in|tab complete)\\b"
+model = "qwen-3b"
+priority = 3

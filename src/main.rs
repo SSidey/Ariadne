@@ -19,6 +19,7 @@ struct AppState {
     client: Client,
     config: Arc<config::Config>,
     alias_map: Arc<HashMap<String, String>>,
+    router: Arc<routing::Router>,
 }
 
 async fn chat_completions(
@@ -27,19 +28,26 @@ async fn chat_completions(
 ) -> Result<Response, StatusCode> {
     let json: serde_json::Value = serde_json::from_slice(&body).map_err(|_| StatusCode::BAD_REQUEST)?;
 
-    let requested_model = json
-        .get("model")
-        .and_then(|v| v.as_str())
-        .unwrap_or(&state.config.server.default_model);
+    let requested_model = json.get("model").and_then(|v| v.as_str());
 
     let is_stream = json.get("stream").and_then(|v| v.as_bool()).unwrap_or(false);
 
     let backend_url = state
-        .config
-        .resolve(requested_model, &state.alias_map)
+        .router
+        .select(
+            requested_model,
+            json.get("messages").and_then(|v| v.as_array()).map(|a| a.as_slice()).unwrap_or(&[]),
+            &state.alias_map,
+            &state.config.server.default_model,
+        )
         .ok_or(StatusCode::BAD_GATEWAY)?;
 
-    tracing::info!(model = requested_model, backend = %backend_url, stream = is_stream, "routing request");
+    tracing::info!(
+        model = ?requested_model,
+        backend = %backend_url,
+        stream = is_stream,
+        "routing request"
+    );
 
     Ok(proxy::forward(&state.client, &backend_url, body, is_stream).await)
 }
@@ -53,11 +61,13 @@ async fn main() {
     let cfg = config::Config::load("config.toml").expect("failed to load config.toml");
     let alias_map = cfg.alias_map();
     let port = cfg.server.port;
+    let router = routing::Router::new(&cfg);
 
     let state = AppState {
         client: Client::new(),
         config: Arc::new(cfg),
         alias_map: Arc::new(alias_map),
+        router: Arc::new(router),
     };
 
     let app = Router::new()
@@ -87,12 +97,15 @@ mod tests {
                 alias: "qwen-3b".to_string(),
                 url: "http://127.0.0.1:1".to_string(),
             }],
+            routing: config::RoutingConfig::default(),
         };
         let alias_map = cfg.alias_map();
+        let router = routing::Router::new(&cfg);
         let state = AppState {
             client: Client::new(),
             config: Arc::new(cfg),
             alias_map: Arc::new(alias_map),
+            router: Arc::new(router),
         };
         let body = Bytes::from(r#"{"model":"qwen-3b","messages":[]}"#);
         let result = chat_completions(State(state), body).await;

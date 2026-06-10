@@ -5,6 +5,23 @@ use std::collections::HashMap;
 pub struct Config {
     pub server: ServerConfig,
     pub models: Vec<ModelConfig>,
+    #[serde(default)]
+    pub routing: RoutingConfig,
+}
+
+#[derive(Deserialize, Clone, Default)]
+pub struct RoutingConfig {
+    #[serde(default)]
+    pub enabled: bool,
+    #[serde(default)]
+    pub rules: Vec<RoutingRule>,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct RoutingRule {
+    pub pattern: String,
+    pub model: String,
+    pub priority: u32,
 }
 
 #[derive(Deserialize, Clone)]

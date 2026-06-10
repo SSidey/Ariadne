@@ -8,7 +8,8 @@
   "metrics_path": ".moeb/metrics/de54ae27-b400-4030-9554-4ba917dcbd3a.metrics.json",
   "emittedSignals": [
     {"id": "3a7f9e1b-2c4d-4e5f-8a9b-0c1d2e3f4a5b", "description": "Missing moeb tool: Read (absolute path file reader)"},
-    {"id": "6b8c0d2e-4f6a-4c7d-8e9f-0a1b2c3d4e5f", "description": "start_run output overflow forces external Read tool use"}
+    {"id": "6b8c0d2e-4f6a-4c7d-8e9f-0a1b2c3d4e5f", "description": "start_run output overflow forces external Read tool use"},
+    {"id": "9c0e1f2a-3b4d-4c5e-9f0a-1b2c3d4e5f6a", "description": "bump_version and create_candidate_tag hardcoded to src/moeb/Cargo.toml; fail on project-domain runs"}
   ],
   "rubric_score": 0.929,
   "end_review_error_count": 0,

@@ -1,0 +1,24 @@
+{
+  "run_id": "ed4db31a-ae77-4d84-8896-cc20d148d3e9",
+  "timestamp": "2026-06-10T11:25:17Z",
+  "rubric_score": 0.929,
+  "step_metrics": [
+    {"step_id": "1", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []},
+    {"step_id": "2", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []},
+    {"step_id": "3", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []},
+    {"step_id": "4", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []},
+    {"step_id": "5", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []},
+    {"step_id": "6", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []},
+    {"step_id": "7", "iteration_count": 0, "acceptance_rate": 1.0, "delta_scores": []}
+  ],
+  "end_review_error_count": 0,
+  "wall_time_ms": 780000,
+  "tools_used": ["complete_review", "create_task_list", "grep_files", "list_directory", "patch_file", "push_thinking_blocks", "read_file", "read_files", "run_command", "search_files", "start_run", "update_task", "verify_rubrics", "write_file"],
+  "token_usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "total_tokens": 0
+  }
+}

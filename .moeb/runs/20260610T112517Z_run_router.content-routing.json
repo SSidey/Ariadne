@@ -1,0 +1,24 @@
+{
+  "run_id": "ed4db31a-ae77-4d84-8896-cc20d148d3e9",
+  "timestamp": "2026-06-10T11:25:17Z",
+  "command": "run",
+  "signal_id": null,
+  "candidate_tag": null,
+  "spec_path": ".moeb/specifications/router/router.content-routing.md",
+  "metrics_path": ".moeb/metrics/ed4db31a-ae77-4d84-8896-cc20d148d3e9.metrics.json",
+  "emittedSignals": [
+    {"id": "3a7f9e1b-2c4d-4e5f-8a9b-0c1d2e3f4a5b", "description": "Missing moeb tool: Read (absolute path file reader)"},
+    {"id": "6b8c0d2e-4f6a-4c7d-8e9f-0a1b2c3d4e5f", "description": "start_run output overflow forces external Read tool use"}
+  ],
+  "rubric_score": 0.929,
+  "end_review_error_count": 0,
+  "qa_passed": true,
+  "tools_used": ["complete_review", "create_task_list", "grep_files", "list_directory", "patch_file", "push_thinking_blocks", "read_file", "read_files", "run_command", "search_files", "start_run", "update_task", "verify_rubrics", "write_file"],
+  "token_usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "total_tokens": 0
+  }
+}
