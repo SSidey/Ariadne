@@ -3,7 +3,7 @@ port = 3000
 default_model = "qwen-14b"
 
 [[models]]
-alias = "qwen-3b"
+alias = "qwen-4b"
 url = "http://localhost:8081"
 
 [[models]]
@@ -29,8 +29,8 @@ pattern = "\\b(reason through|think step.by.step|explain why|analyze|diagnose|ar
 model = "qwen-32b"
 priority = 2
 
-# Route autocomplete/fill-in requests to the lightweight 3B model.
+# Route autocomplete/fill-in requests to the lightweight 4B model.
 [[routing.rules]]
 pattern = "\\b(complete|autocomplete|fill in|tab complete)\\b"
-model = "qwen-3b"
+model = "qwen-4b"
 priority = 3

@@ -7,7 +7,10 @@
   "description": "Used external Read tool to read mcp__moeb__start_run output file saved at absolute path C:\\Users\\Simeon\\.claude\\projects\\e--Code-Ariadne\\...\\tool-results\\. mcp__moeb__read_file only accepts paths relative to the working directory. No moeb equivalent exists for reading files at absolute paths outside the project root.",
   "proposed_resolution": "Run moeb spec to introduce a moeb equivalent of Read covering absolute path file reads, or extend read_file to accept absolute paths.",
   "gating_condition": null,
-  "status": "open",
+  "status": "acknowledged",
+  "links": [
+    { "type": "forwarded_to", "signal_id": "a1000056-0606-4000-8000-000000000056", "timestamp": "2026-06-10T00:00:00Z" }
+  ],
   "occurrence_count": 2,
   "first_seen": "2026-06-10T11:15:00Z",
   "last_seen": "2026-06-10T11:25:17Z",

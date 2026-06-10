@@ -82,7 +82,7 @@ priority = 2
 
 [[routing.rules]]
 pattern = "\\b(complete|autocomplete|fill in|tab complete)\\b"
-model = "qwen-3b"
+model = "qwen-4b"
 priority = 3
 ```
 

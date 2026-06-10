@@ -7,7 +7,10 @@
   "description": "mcp__moeb__start_run produced 99,902 chars of output, exceeding the inline response limit. The output was saved to an absolute path outside the project root (C:\\Users\\Simeon\\.claude\\projects\\...\\tool-results\\), which mcp__moeb__read_file cannot access. This forced use of the external Read tool, causing a moeb-tool-origin failure on every run where start_run output exceeds the limit.",
   "proposed_resolution": "Extend mcp__moeb__read_file to accept absolute paths, or add a dedicated tool (e.g., read_tool_result) that reads from the tool-results directory by tool-call ID, eliminating the need for external Read calls.",
   "gating_condition": null,
-  "status": "open",
+  "status": "acknowledged",
+  "links": [
+    { "type": "forwarded_to", "signal_id": "a1000056-0606-4000-8000-000000000056", "timestamp": "2026-06-10T00:00:00Z" }
+  ],
   "occurrence_count": 2,
   "first_seen": "2026-06-10T11:15:00Z",
   "last_seen": "2026-06-10T11:25:17Z",

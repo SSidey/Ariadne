@@ -21,7 +21,7 @@ flowchart TD
     Resolve[Resolve backend URL\nfrom config model aliases]
     Default[Fall back to\ndefault_model]
     Forward[proxy::forward\nsrc/proxy.rs]
-    Backend3B[llama.cpp :8081\nqwen-3b]
+    Backend3B[llama.cpp :8081\nqwen-4b]
     Backend14B[llama.cpp :8082\nqwen-14b]
     Backend32B[llama.cpp :8083\nqwen-32b]
     StreamResp[SSE passthrough\nContent-Type: text/event-stream]
@@ -66,7 +66,7 @@ port = 3000
 default_model = "qwen-14b"
 
 [[models]]
-alias = "qwen-3b"
+alias = "qwen-4b"
 url = "http://localhost:8081"
 
 [[models]]
@@ -283,7 +283,7 @@ Run `cargo build --release` via `run_command`. Resolve any compilation errors be
 
 Add an integration test in `src/main.rs` under `#[cfg(test)]` that:
 1. Constructs an `AppState` with a mock config pointing to an intentionally unreachable URL (`http://127.0.0.1:1`).
-2. Calls `chat_completions` directly with a minimal JSON body `{"model":"qwen-3b","messages":[]}`.
+2. Calls `chat_completions` directly with a minimal JSON body `{"model":"qwen-4b","messages":[]}`.
 3. Asserts the response status is `502 Bad Gateway` (unreachable backend).
 
 Run `cargo test` and confirm the test passes.

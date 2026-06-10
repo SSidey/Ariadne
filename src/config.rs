@@ -28,6 +28,8 @@ pub struct RoutingRule {
 pub struct ServerConfig {
     pub port: u16,
     pub default_model: String,
+    #[serde(default)]
+    pub api_keys: Vec<String>,
 }
 
 #[derive(Deserialize, Clone)]
@@ -51,10 +53,4 @@ impl Config {
             .collect()
     }
 
-    /// Resolves an alias to a backend URL, falling back to default_model if unknown.
-    pub fn resolve(&self, alias: &str, map: &HashMap<String, String>) -> Option<String> {
-        map.get(alias)
-            .or_else(|| map.get(&self.server.default_model))
-            .cloned()
-    }
 }

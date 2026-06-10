@@ -7,7 +7,10 @@
   "description": "bump_version returned: 'could not read src/moeb/Cargo.toml: The system cannot find the path specified.' The tool is hardcoded to the moeb binary's own Cargo.toml and cannot be used during project-domain specification runs (e.g. router, auth) where the versioned artifact is at the project root or a different path. create_candidate_tag has the same dependency and was also skipped.",
   "proposed_resolution": "Parameterise bump_version and create_candidate_tag with an optional cargo_toml_path argument (default: src/moeb/Cargo.toml) so that project-domain runs can point the tools at the project's own Cargo.toml.",
   "gating_condition": null,
-  "status": "open",
+  "status": "acknowledged",
+  "links": [
+    { "type": "forwarded_to", "signal_id": "a1000089-0610-4000-8000-000000000089", "timestamp": "2026-06-10T00:00:00Z" }
+  ],
   "occurrence_count": 2,
   "first_seen": "2026-06-10T11:21:00Z",
   "last_seen": "2026-06-10T11:31:58Z",

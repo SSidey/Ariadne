@@ -7,7 +7,10 @@
   "description": "Phase 7 (git_commit) runs before Phase 9 signal updates and Phase 10 event file writes. Any signal catalogue changes triggered by Phase 9 failures (e.g. bump_version error incrementing an existing signal) and the run completion event written in Phase 10 are not included in the Phase 7 commit. After run ed4db31a completed, '.moeb/signals/catalogue/9c0e1f2a-3b4d-4c5e-9f0a-1b2c3d4e5f6a.signal.json', '.moeb/signals/index.md', and '.moeb/events/20260610T173158Z_ed4db31a-ae77-4d84-8896-cc20d148d3e9.event.json' remained uncommitted. The run tag (Phase 8) also precedes these writes, so it points to a commit that is missing them.",
   "proposed_resolution": "Move the Phase 7 git_commit and Phase 8 tag_run calls to after Phase 10 so that all artifacts produced during the run — including signal updates and the completion event — are captured in a single atomic commit that the run tag points to.",
   "gating_condition": null,
-  "status": "open",
+  "status": "acknowledged",
+  "links": [
+    { "type": "forwarded_to", "signal_id": "a1000090-0610-4000-8000-000000000090", "timestamp": "2026-06-10T00:00:00Z" }
+  ],
   "occurrence_count": 1,
   "first_seen": "2026-06-10T17:35:00Z",
   "last_seen": "2026-06-10T17:35:00Z",

@@ -6,11 +6,17 @@ use reqwest::Client;
 pub async fn forward(
     client: &Client,
     backend_url: &str,
+    path: &str,
     body_bytes: Bytes,
     is_stream: bool,
 ) -> Response<Body> {
+    let url = format!(
+        "{}/{}",
+        backend_url.trim_end_matches('/'),
+        path.trim_start_matches('/')
+    );
     let result = client
-        .post(backend_url)
+        .post(&url)
         .header("Content-Type", "application/json")
         .body(body_bytes)
         .send()

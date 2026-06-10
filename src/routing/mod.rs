@@ -94,6 +94,7 @@ mod tests {
             server: ServerConfig {
                 port: 3000,
                 default_model: "default-model".to_string(),
+                api_keys: vec![],
             },
             models: vec![
                 ModelConfig { alias: "explicit-model".to_string(), url: "http://explicit".to_string() },
